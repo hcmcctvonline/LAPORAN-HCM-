@@ -21,11 +21,12 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: 34
-          build-tools: "34.0.0"
+          accept-android-sdk-licenses: true
+          packages: "platforms;android-34 build-tools;34.0.0"
 
-      - name: Terima semua lisensi Android SDK
-        run: yes | sdkmanager --licenses || true
+      - name: Terima lisensi SDK tambahan
+        shell: bash
+        run: yes | sdkmanager --licenses >/dev/null || true
 
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon
